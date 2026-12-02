@@ -5,7 +5,15 @@
 // so the submodule in this repository is just for development purposes.
 import { Source } from "../../Dependencies/vistava.js/src/Shared/Source.js";
 
+/**
+ * @typedef {SourceConfiguration & {
+ *    imageTextPrefix:string
+ * }} SourceYourExtensionConfiguration
+ */
+
 // If your source provides paginated results, consider using "SourceSegmented" instead.
+
+/** @extends {Source<SourceYourExtensionConfiguration, TileValueInitializer>} */
 export default class SourceYourExtension extends Source {
    // The following JSdoc typedefs work similar to a file-scoped import.
    /**
@@ -22,11 +30,19 @@ export default class SourceYourExtension extends Source {
     */
 
    /**
-    * @param {object} configuration The value of the "configuration"
-    * object from the definition file.
+    * @typedef {import("../../Dependencies/vistava.js/src/Shared/Source.js")
+    * .SourceConfiguration} SourceConfiguration
     */
-   constructor(configuration) {
-      super(configuration);
+
+   /**
+    * @param {SourceYourExtensionConfiguration} configuration The value of the "configuration"
+    * object from the definition file.
+    * @param {import("../../Dependencies/vistava.js/src/Shared/Source.js").SourceHostAppInfo} hostAppInfo 
+    * An object provided by the source host, which can be used by the source to identify the 
+    * application and its version that created this 
+    */
+   constructor(configuration, hostAppInfo) {
+      super(configuration, hostAppInfo);
    }
 
    /**
@@ -54,7 +70,7 @@ export default class SourceYourExtension extends Source {
    #generateValue(query, index) {
       // Generate an image text using the "imageTextPrefix"
       // configuration parameter.
-      let imageText = ((this.configuration.imageTextPrefix ?? "") +
+      let imageText = ((this.configuration?.imageTextPrefix ?? "") +
          " #" + index).trim();
       imageText = encodeURIComponent(imageText);
       return {
