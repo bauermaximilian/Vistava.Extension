@@ -1,6 +1,6 @@
 # Vistava Extension Template
 
-This repository contains a template that can be used as a starting point for new extensions. Before starting with this template, it is recommended to read the [Vistava developer documentation](https://vistava.net/docs.html#/6-development) or look at the implementation of existing extensions (such as [SMK-Vistava](https://github.com/bauermaximilian/SMK-Vistava)).
+This repository contains a template that can be used as a starting point for new extensions for Vistava 1.1.2 or newer. Before starting with this template, it is recommended to read the [Vistava developer documentation](https://vistava.net/docs.html#/6-development) or look at the implementation of existing extensions (such as [SMK-Vistava](https://github.com/bauermaximilian/SMK-Vistava)).
 
 ## How to use this template
 
